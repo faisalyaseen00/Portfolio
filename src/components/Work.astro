@@ -1,0 +1,151 @@
+---
+// Image-led project cards with category filters.
+// Photos come from each project's "image" field (src/assets/uploads/); a tinted poster stands in until one exists.
+import { Image } from "astro:assets";
+import SectionHead from "./SectionHead.astro";
+import { projects, more } from "../data/projects";
+
+import { media } from "../lib/media";
+
+const filters = [
+  { id: "all", label: "All" },
+  { id: "ai", label: "AI" },
+  { id: "security", label: "Security" },
+  { id: "backend", label: "Backend" },
+];
+---
+
+<section id="work" class="section relative overflow-hidden" aria-labelledby="work-title">
+  <div class="glow left-1/2 top-24 size-[36rem] -translate-x-1/2 bg-violet/10" aria-hidden="true"></div>
+
+  <div class="frame relative">
+    <SectionHead lead="Selected" accent="work" id="work-title" />
+
+    <div class="mt-8 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filter projects" data-reveal>
+      {
+        filters.map((f, i) => (
+          <button type="button" class="filter btn btn-sm" data-filter={f.id} aria-pressed={i === 0 ? "true" : "false"}>
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-work-list>
+      {
+        projects.map((p, i) => {
+          const img = media(p.image);
+          const Tag = p.repo ? "a" : "div";
+          return (
+            <li data-cats={p.cats.join(" ")} class="work-item" data-reveal style={`--d:${i % 3}`}>
+              <Tag href={p.repo} class="card group block h-full overflow-hidden p-2">
+                <div class="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                  {img ? (
+                    <Image
+                      src={img}
+                      alt=""
+                      widths={[420, 640, 840]}
+                      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 92vw"
+                      class="size-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.05]"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="poster size-full transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.05]" style={`--h:${p.hue}`}>
+                      <span class="absolute bottom-3 left-5 font-display text-[4.5rem] font-semibold leading-none tracking-tighter text-white/[0.08]">
+                        {p.title.split(" ")[0]}
+                      </span>
+                    </div>
+                  )}
+                  <span class="absolute left-3 top-3 inline-flex h-7 items-center rounded-full bg-black/45 px-3 text-xs text-white/90 backdrop-blur-md">{p.category}</span>
+                  {p.private ? (
+                    <span class="absolute bottom-3 right-3 inline-flex h-7 items-center rounded-full bg-black/45 px-3 text-xs text-white/90 backdrop-blur-md">Private</span>
+                  ) : (
+                    <span class="arrow-btn absolute bottom-3 right-3" aria-hidden="true">
+                      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 17 7M8 7h9v9" />
+                      </svg>
+                    </span>
+                  )}
+                </div>
+                <div class="px-3 pb-4 pt-5">
+                  <h3 class="text-xl font-semibold tracking-tight">{p.title}</h3>
+                  <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.line}</p>
+                </div>
+              </Tag>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="mt-12 text-center text-sm text-muted" data-reveal>
+      <span class="mr-1.5 text-faint">Also built:</span>
+      {
+        more.map((m, i) => (
+          <>
+            {i > 0 && <span class="mx-2 text-faint">·</span>}
+            {m.repo ? (
+              <a href={m.repo} class="link-underline hover:text-fg">
+                {m.title} ↗
+              </a>
+            ) : (
+              <span>{m.title}</span>
+            )}
+          </>
+        ))
+      }
+    </p>
+  </div>
+</section>
+
+<style>
+  .poster {
+    position: relative;
+    background:
+      radial-gradient(70% 60% at 25% 20%, hsl(var(--h) 80% 62% / 0.45), transparent 70%),
+      radial-gradient(60% 60% at 90% 100%, hsl(calc(var(--h) + 40) 70% 55% / 0.25), transparent 70%),
+      linear-gradient(160deg, hsl(var(--h) 35% 14%), #0c0b10 70%);
+  }
+  .filter[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a0f0b;
+  }
+  .work-item[hidden] {
+    display: none;
+  }
+  .work-item.fade-in {
+    animation: fade 0.5s var(--ease-out-expo);
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const items = document.querySelectorAll<HTMLElement>(".work-item");
+
+  const apply = (id: string) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
+    items.forEach((el) => {
+      const show = id === "all" || (el.dataset.cats ?? "").split(" ").includes(id);
+      el.hidden = !show;
+      el.classList.remove("fade-in");
+      if (show) {
+        el.classList.add("is-in");
+        void el.offsetWidth;
+        el.classList.add("fade-in");
+      }
+    });
+  };
+
+  buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter ?? "all")));
+  // Service cards jump here with their filter pre-selected.
+  document.querySelectorAll<HTMLElement>("[data-filter-link]").forEach((a) =>
+    a.addEventListener("click", () => apply(a.dataset.filterLink ?? "all")),
+  );
+</script>

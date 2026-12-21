@@ -1,0 +1,255 @@
+# Admin panel (Sveltia CMS) for the portfolio.
+# Live:  https://faisalyaseen00.github.io/Portfolio/admin/   (sign in with a GitHub token)
+# Local: http://localhost:4321/Portfolio/admin/index.html   (npm run dev, then "Work with Local Repository")
+# Saving on the live admin commits to main, and the deploy workflow publishes the change in about two minutes.
+
+backend:
+  name: github
+  repo: faisalyaseen00/Portfolio
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "Add {{collection}} {{slug}}"
+    update: "Update {{collection}} {{slug}}"
+    delete: "Delete {{collection}} {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Delete {{path}}"
+
+site_url: https://faisalyaseen00.github.io/Portfolio/
+display_url: https://faisalyaseen00.github.io/Portfolio/
+logo:
+  src: /Portfolio/favicon.svg
+
+# Photos go to src/assets/uploads, where the site turns them into optimised images.
+media_folder: src/assets/uploads
+public_folder: /uploads
+
+# Logos for the tools strip and the service cards.
+x-icons: &icons
+      - { label: ".NET", value: siDotnet }
+      - { label: "Anthropic", value: siAnthropic }
+      - { label: "Astro", value: siAstro }
+      - { label: "Burp Suite", value: siBurpsuite }
+      - { label: "C++", value: siCplusplus }
+      - { label: "ClickHouse", value: siClickhouse }
+      - { label: "Cloudflare", value: siCloudflare }
+      - { label: "Dart", value: siDart }
+      - { label: "Django", value: siDjango }
+      - { label: "Docker", value: siDocker }
+      - { label: "Express", value: siExpress }
+      - { label: "FastAPI", value: siFastapi }
+      - { label: "Figma", value: siFigma }
+      - { label: "Firebase", value: siFirebase }
+      - { label: "Flask", value: siFlask }
+      - { label: "Flutter", value: siFlutter }
+      - { label: "Git", value: siGit }
+      - { label: "GitHub", value: siGithub }
+      - { label: "GitHub Actions", value: siGithubactions }
+      - { label: "Go", value: siGo }
+      - { label: "Google Cloud", value: siGooglecloud }
+      - { label: "Google Gemini", value: siGooglegemini }
+      - { label: "Hugging Face", value: siHuggingface }
+      - { label: "JavaScript", value: siJavascript }
+      - { label: "Jira", value: siJira }
+      - { label: "Jupyter", value: siJupyter }
+      - { label: "Kali Linux", value: siKalilinux }
+      - { label: "Keras", value: siKeras }
+      - { label: "Kubernetes", value: siKubernetes }
+      - { label: "LangChain", value: siLangchain }
+      - { label: "Linux", value: siLinux }
+      - { label: "Metasploit", value: siMetasploit }
+      - { label: "MongoDB", value: siMongodb }
+      - { label: "MySQL", value: siMysql }
+      - { label: "Next.js", value: siNextdotjs }
+      - { label: "Node.js", value: siNodedotjs }
+      - { label: "Notion", value: siNotion }
+      - { label: "NumPy", value: siNumpy }
+      - { label: "Ollama", value: siOllama }
+      - { label: "OpenCV", value: siOpencv }
+      - { label: "OWASP", value: siOwasp }
+      - { label: "pandas", value: siPandas }
+      - { label: "PostgreSQL", value: siPostgresql }
+      - { label: "Postman", value: siPostman }
+      - { label: "Python", value: siPython }
+      - { label: "PyTorch", value: siPytorch }
+      - { label: "Railway", value: siRailway }
+      - { label: "React", value: siReact }
+      - { label: "Redis", value: siRedis }
+      - { label: "Render", value: siRender }
+      - { label: "Rust", value: siRust }
+      - { label: "scikit-learn", value: siScikitlearn }
+      - { label: "Selenium", value: siSelenium }
+      - { label: "SQLite", value: siSqlite }
+      - { label: "Streamlit", value: siStreamlit }
+      - { label: "Supabase", value: siSupabase }
+      - { label: "Tailwind CSS", value: siTailwindcss }
+      - { label: "TensorFlow", value: siTensorflow }
+      - { label: "TypeScript", value: siTypescript }
+      - { label: "Vercel", value: siVercel }
+      - { label: "Vite", value: siVite }
+      - { label: "Wireshark", value: siWireshark }
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Cards in the Selected work section.
+    folder: src/data/projects
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: line, label: One-line description, widget: text, hint: "One sentence, about 70 characters." }
+      - { name: category, label: Label on the photo, widget: string, hint: "Short, for example: AI security · FYP" }
+      - name: cats
+        label: Shows under these filters
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: AI, value: ai }
+          - { label: Security, value: security }
+          - { label: Backend, value: backend }
+      - { name: image, label: Photo, widget: image, required: false, hint: "Landscape, 4:3, for example 1280 × 960. Without a photo, a tinted placeholder shows." }
+      - { name: link, label: Link, widget: string, required: false, hint: "GitHub repo or live site." }
+      - { name: private, label: Private project (shows no link), widget: boolean, default: false, required: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100, hint: "Lower numbers show first." }
+
+  - name: site
+    label: Site content
+    format: json
+    files:
+      - name: profile
+        label: Profile and hero
+        file: src/data/site/profile.json
+        fields:
+          - { name: name, label: Full name, widget: string }
+          - { name: short_name, label: Short name for the logo, widget: string, required: false }
+          - { name: role, label: Role, widget: string, hint: "Short enough for one line, for example: AI & Security Engineer" }
+          - { name: intro, label: Intro line, widget: text }
+          - { name: available, label: Status, widget: string, required: false, hint: "For example: Open to opportunities. Leave empty to hide it." }
+          - { name: portrait, label: Profile photo, widget: image, required: false, hint: "Portrait or square photo with your face in the upper third." }
+          - { name: email, label: Email, widget: string }
+          - { name: github, label: GitHub URL, widget: string }
+          - { name: linkedin, label: LinkedIn URL, widget: string }
+          - { name: description, label: Description for Google and link previews, widget: text }
+
+      - name: about
+        label: About
+        file: src/data/site/about.json
+        fields:
+          - { name: title, label: Heading, widget: string }
+          - { name: accent, label: Heading end (coral), widget: string }
+          - { name: body, label: Text, widget: text }
+          - name: stats
+            label: Numbers
+            label_singular: Number
+            widget: list
+            summary: "{{number}}{{suffix}} {{label}}"
+            fields:
+              - { name: number, label: Number, widget: string }
+              - { name: suffix, label: After the number, widget: string, required: false, hint: "For example: + or ' mo'" }
+              - { name: label, label: Label, widget: string }
+          - name: cvs
+            label: CV downloads
+            label_singular: CV
+            widget: list
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: Button label, widget: string }
+              - { name: file, label: PDF, widget: file, media_folder: /public/assets/cv, public_folder: /assets/cv }
+
+      - name: experience
+        label: Experience and education
+        file: src/data/site/experience.json
+        fields:
+          - name: experience
+            label: Experience
+            label_singular: Role
+            widget: list
+            hint: Newest first. The first one gets the coral dot.
+            summary: "{{role}} · {{company}}"
+            fields:
+              - { name: company, label: Company, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: duration, label: Duration, widget: string, hint: "For example: 2 mo, or 2024 to now" }
+          - name: education
+            label: Education and certificates
+            label_singular: Item
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: org, label: Institution or issuer, widget: string }
+              - { name: note, label: Note on the right, widget: string, required: false, hint: "For example: In progress, Certificate" }
+
+      - name: services
+        label: Services and process
+        file: src/data/site/services.json
+        fields:
+          - name: services
+            label: Services (What I do)
+            label_singular: Service
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: line, label: One line, widget: string }
+              - name: filter
+                label: Opens Selected work filtered by
+                widget: select
+                options:
+                  - { label: AI, value: ai }
+                  - { label: Security, value: security }
+                  - { label: Backend, value: backend }
+              - { name: tools, label: Tool logos (up to 4), widget: select, multiple: true, max: 4, required: false, options: *icons }
+          - name: process
+            label: Process (How I work)
+            label_singular: Step
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: line, label: One line, widget: string }
+              - name: color
+                label: Ring colour
+                widget: select
+                default: violet
+                options:
+                  - { label: Violet, value: violet }
+                  - { label: Mint, value: mint }
+                  - { label: Sky, value: sky }
+                  - { label: Coral, value: coral }
+                  - { label: Sun, value: sun }
+
+      - name: tools
+        label: Tools strip
+        file: src/data/site/tools.json
+        fields:
+          - name: tools
+            label: Tools
+            label_singular: Tool
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: icon, label: Logo, widget: select, options: *icons }
+              - { name: name, label: Name shown, widget: string }
+
+      - name: more
+        label: Also built
+        file: src/data/site/more.json
+        fields:
+          - name: more
+            label: Smaller projects (one line under the cards)
+            label_singular: Project
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: link, label: Link, widget: string, required: false }

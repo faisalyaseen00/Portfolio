@@ -1,0 +1,12 @@
+{
+  "title": "VDPO",
+  "line": "Agents that automate privacy and AI governance work.",
+  "category": "Agentic AI",
+  "cats": [
+    "ai"
+  ],
+  "image": "/uploads/vdpo.jpg",
+  "link": "",
+  "private": true,
+  "order": 60
+}

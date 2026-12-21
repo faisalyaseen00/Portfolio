@@ -1,0 +1,36 @@
+{
+  "experience": [
+    {
+      "company": "AIgilityX",
+      "role": "AI Engineer",
+      "duration": "2 mo"
+    },
+    {
+      "company": "Cydea Tech",
+      "role": "AI Security Engineer",
+      "duration": "1 mo"
+    },
+    {
+      "company": "Protect Lab",
+      "role": "AI Security Engineer",
+      "duration": "1 mo"
+    }
+  ],
+  "education": [
+    {
+      "title": "BS Cyber Security",
+      "org": "FAST-NUCES, Islamabad",
+      "note": "In progress"
+    },
+    {
+      "title": "Google Cybersecurity",
+      "org": "Professional Certificate",
+      "note": "Certificate"
+    },
+    {
+      "title": "Web App Pentesting",
+      "org": "6-month training",
+      "note": "Training"
+    }
+  ]
+}

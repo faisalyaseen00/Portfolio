@@ -1,0 +1,42 @@
+---
+// Three steps, stepping down and to the right.
+import SectionHead from "./SectionHead.astro";
+import { process } from "../data/site";
+
+// Fixed steps and pill widths keep the staircase centred: 15rem + 5.5rem - 2.25rem + 21.75rem = 40rem.
+const offset = ["", "md:ml-[7.5rem]", "md:ml-[15rem]"];
+---
+
+<section class="section relative" aria-labelledby="process-title">
+  <div class="frame">
+    <SectionHead lead="How I" accent="work" id="process-title" />
+
+    <ol class="mx-auto mt-14 max-w-[40rem] space-y-7">
+      {
+        process.map((p, i) => (
+          <li class:list={["flex items-center", offset[i]]} data-reveal style={`--d:${i}`}>
+            <div class="ring relative z-10 grid size-[5.5rem] shrink-0 place-items-center rounded-full p-[5px]" style={`--c:${p.color}`}>
+              <div class="grid size-full place-items-center rounded-full bg-bg text-center leading-none">
+                <span>
+                  <span class="block text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-muted">Step</span>
+                  <span class="mt-1 block font-display text-2xl font-semibold">0{i + 1}</span>
+                </span>
+              </div>
+            </div>
+            <div class="-ml-9 min-w-0 flex-1 rounded-full border border-line bg-raised py-4 pl-14 pr-8 md:w-[21.75rem] md:flex-none">
+              <h3 class="text-lg font-semibold">{p.title}</h3>
+              <p class="text-sm text-muted">{p.line}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ring {
+    background: conic-gradient(from 210deg, var(--c) 0 72%, color-mix(in oklab, var(--c) 22%, transparent) 72% 100%);
+    box-shadow: 0 0 40px -8px var(--c);
+  }
+</style>

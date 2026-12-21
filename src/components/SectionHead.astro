@@ -1,0 +1,17 @@
+---
+// Centred section heading with one accent word.
+interface Props {
+  lead: string;
+  accent: string;
+  id: string;
+  sub?: string;
+}
+const { lead, accent, id, sub } = Astro.props;
+---
+
+<div class="mx-auto max-w-2xl text-center">
+  <h2 id={id} class="h-display h-lg" data-reveal>
+    {lead} <span class="text-accent">{accent}</span>
+  </h2>
+  {sub && <p class="mt-4 text-muted" data-reveal style="--d:1">{sub}</p>}
+</div>

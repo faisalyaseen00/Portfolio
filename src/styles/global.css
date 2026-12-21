@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "@fontsource-variable/red-hat-display";
+@import "@fontsource-variable/red-hat-text";
+
+/* ---------------------------------------------------------------
+   Tokens. One dark theme, built around a warm coral accent with a
+   violet glow behind it. Extra hues are only for small decorative dots.
+---------------------------------------------------------------- */
+:root {
+  --bg: #0a090e;
+  --bg-band: #060509;
+  --bg-raised: #131118;
+  --bg-sunken: #0e0d12;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --fg: #f5f3f7;
+  --fg-muted: #a6a1b0;
+  --fg-faint: #6e6978;
+  --accent: #f38a6c;
+  --accent-strong: #ff9e82;
+  --violet: #8b5cf6;
+  --sky: #38bdf8;
+  --sun: #fbbf5a;
+  --mint: #34d399;
+  --ok: #4ade80;
+  --selection: rgb(243 138 108 / 0.3);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-band: var(--bg-band);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-violet: var(--violet);
+  --color-sky: var(--sky);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+
+  --font-display: "Red Hat Display Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Red Hat Text Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .frame {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+  .section {
+    padding-block: clamp(5rem, 10vw, 8rem);
+  }
+
+  /* Headings: geometric sans, semibold, one accent word. */
+  .h-display {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .text-accent {
+    color: var(--accent);
+  }
+  /* Type scale: hero and contact headings, then section headings. */
+  .h-xl {
+    font-size: clamp(2.125rem, 5.2vw, 4rem);
+  }
+  .h-lg {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+  }
+
+  /* Outlined pill tag above headings ("Hello!", "About me"). */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2rem;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: var(--fg);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s,
+      transform 0.25s var(--ease-out-expo);
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a0f0b;
+  }
+  .btn-accent:hover {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: #1a0f0b;
+  }
+  .btn-sm {
+    height: 2.5rem;
+    padding-inline: 1.125rem;
+    font-size: 0.875rem;
+  }
+
+  /* Joined button pair inside one accent outline. */
+  .btn-pair {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent);
+    border-radius: 999px;
+  }
+  .btn-pair a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.75rem;
+    padding-inline: 1.375rem;
+    border-radius: 999px;
+    font-weight: 500;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .btn-pair a:first-child {
+    background: var(--accent);
+    color: #1a0f0b;
+  }
+  .btn-pair a:first-child:hover {
+    background: var(--accent-strong);
+  }
+  .btn-pair a:last-child:hover {
+    color: var(--accent);
+  }
+
+  .card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)), var(--bg-raised);
+    transition: border-color 0.3s;
+  }
+  a.card:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* Round arrow button used on cards. */
+  .arrow-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgb(20 18 26 / 0.85);
+    color: var(--fg);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s,
+      transform 0.5s var(--ease-out-expo);
+  }
+  .group:hover .arrow-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a0f0b;
+    transform: rotate(45deg);
+  }
+
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.45s var(--ease-out-expo), color 0.2s;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Soft colour glows behind sections. Decorative only. */
+  .glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(100px);
+    pointer-events: none;
+  }
+
+  /* Scroll reveal: content stays visible without JS. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.9s var(--ease-out-expo),
+      transform 0.9s var(--ease-out-expo);
+    transition-delay: calc(var(--d, 0) * 80ms);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
