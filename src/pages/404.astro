@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+---
+
+<Base title="Not found" home={false}>
+  <section class="frame flex min-h-[80dvh] flex-col items-start justify-center py-32">
+    <p class="tag">404</p>
+    <h1 class="h-display mt-6 text-[clamp(3rem,9vw,6rem)]">Nothing <span class="text-accent">here.</span></h1>
+    <a href={url("/")} class="btn mt-10">Back home</a>
+  </section>
+</Base>

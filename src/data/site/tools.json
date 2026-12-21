@@ -1,0 +1,60 @@
+{
+  "tools": [
+    {
+      "icon": "siPython",
+      "name": "Python"
+    },
+    {
+      "icon": "siPytorch",
+      "name": "PyTorch"
+    },
+    {
+      "icon": "siLangchain",
+      "name": "LangChain"
+    },
+    {
+      "icon": "siFastapi",
+      "name": "FastAPI"
+    },
+    {
+      "icon": "siDocker",
+      "name": "Docker"
+    },
+    {
+      "icon": "siGooglegemini",
+      "name": "Gemini"
+    },
+    {
+      "icon": "siFlutter",
+      "name": "Flutter"
+    },
+    {
+      "icon": "siReact",
+      "name": "React"
+    },
+    {
+      "icon": "siTypescript",
+      "name": "TypeScript"
+    },
+    {
+      "icon": "siPostgresql",
+      "name": "PostgreSQL"
+    },
+    {
+      "icon": "siClickhouse",
+      "name": "ClickHouse"
+    },
+    {
+      "icon": "siDotnet",
+      "name": ".NET"
+    },
+    {
+      "icon": "siKalilinux",
+      "name": "Kali Linux"
+    },
+    {
+      "icon": "siBurpsuite",
+      "name": "Burp Suite"
+    }
+  ]
+}

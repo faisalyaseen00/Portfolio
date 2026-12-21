@@ -1,0 +1,12 @@
+{
+  "title": "Badal Booking",
+  "line": "Proxy booking API with an outbox for reliable push.",
+  "category": "Backend",
+  "cats": [
+    "backend"
+  ],
+  "image": "/uploads/badal.jpg",
+  "link": "https://github.com/faisalyaseen00/badal-booking",
+  "private": false,
+  "order": 50
+}

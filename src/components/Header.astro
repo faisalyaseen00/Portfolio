@@ -1,0 +1,112 @@
+---
+import { nav, person } from "../data/site";
+import { url } from "../lib/url";
+
+interface Props {
+  home?: boolean;
+}
+const { home = true } = Astro.props;
+const href = (h: string) => (home ? h : url(`/${h}`));
+---
+
+<header data-header class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300">
+  <div class="frame flex h-20 items-center justify-between gap-6">
+    <a href={home ? "#home" : url("/")} class="font-display text-[1.375rem] font-semibold tracking-tight" aria-label={`${person.name}, home`}>
+      {person.first}<span class="text-accent">.</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-9 text-[0.9375rem]">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={href(n.href)} data-nav={n.href} class="nav-link text-muted transition-colors hover:text-fg">
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={href("#contact")} class="btn btn-sm hidden sm:inline-flex">Hire me</a>
+      <button
+        type="button"
+        data-menu-toggle
+        class="grid size-10 place-items-center rounded-full border border-line-strong md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 8h16M4 16h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-bg/95 backdrop-blur-xl md:hidden" data-menu>
+    <ul class="frame flex flex-col py-4">
+      {
+        nav.map((n) => (
+          <li>
+            <a href={href(n.href)} class="block py-3 font-display text-2xl font-medium" data-menu-link>
+              {n.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-4"><a href={href("#contact")} class="btn btn-accent w-full" data-menu-link>Hire me</a></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .scrolled {
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+    border-color: var(--line);
+    backdrop-filter: blur(16px);
+  }
+  .nav-link[aria-current="true"] {
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const onScroll = () => header?.classList.toggle("scrolled", scrollY > 12);
+  onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+
+  // Highlight the nav link of the section in view.
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>("[data-nav]").forEach((a) => links.set(a.dataset.nav!.slice(1), a));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a, id) => a.setAttribute("aria-current", String(id === e.target.id)));
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    links.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const setMenu = (open: boolean) => {
+    menu?.classList.toggle("hidden", !open);
+    btn?.setAttribute("aria-expanded", String(open));
+    btn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    header?.classList.toggle("scrolled", open || scrollY > 12);
+  };
+  btn?.addEventListener("click", () => setMenu(menu?.classList.contains("hidden") ?? true));
+  document.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+</script>

@@ -1,0 +1,54 @@
+{
+  "services": [
+    {
+      "title": "AI Engineering",
+      "line": "LLM apps, RAG and agentic workflows.",
+      "filter": "ai",
+      "tools": [
+        "siPython",
+        "siLangchain",
+        "siGooglegemini",
+        "siFastapi"
+      ]
+    },
+    {
+      "title": "AI Security",
+      "line": "Model sandboxing, phishing detection, threat modelling.",
+      "filter": "security",
+      "tools": [
+        "siDocker",
+        "siPytorch",
+        "siKalilinux",
+        "siBurpsuite"
+      ]
+    },
+    {
+      "title": "Backend",
+      "line": "APIs, queues and data that stay up.",
+      "filter": "backend",
+      "tools": [
+        "siDotnet",
+        "siPostgresql",
+        "siClickhouse",
+        "siReact"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "title": "Understand",
+      "line": "Map the data, the users and the threats.",
+      "color": "violet"
+    },
+    {
+      "title": "Build",
+      "line": "Ship the model, the agent or the API.",
+      "color": "mint"
+    },
+    {
+      "title": "Harden",
+      "line": "Sandbox it, test it, watch it live.",
+      "color": "sky"
+    }
+  ]
+}

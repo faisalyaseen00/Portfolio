@@ -1,0 +1,12 @@
+{
+  "title": "Liyana",
+  "line": "Voice and chat assistant that turns requests into tasks and reminders.",
+  "category": "AI assistant",
+  "cats": [
+    "ai"
+  ],
+  "image": "/uploads/liyana.jpg",
+  "link": "https://github.com/faisalyaseen00/Liyana-Virtual-Assistant",
+  "private": false,
+  "order": 20
+}

@@ -1,0 +1,15 @@
+---
+import { nav, person } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="frame flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+    <a href="#home" class="font-display text-[1.375rem] font-semibold tracking-tight">{person.first}<span class="text-accent">.</span></a>
+    <ul class="flex flex-wrap gap-x-7 gap-y-2 text-sm text-muted">
+      {nav.map((n) => <li><a href={n.href} class="link-underline hover:text-fg">{n.label}</a></li>)}
+    </ul>
+    <p class="text-sm text-faint">© {year} {person.name}</p>
+  </div>
+</footer>

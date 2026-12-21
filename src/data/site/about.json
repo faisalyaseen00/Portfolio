@@ -1,0 +1,36 @@
+{
+  "title": "I learned how software breaks. Now I build AI that",
+  "accent": "holds up.",
+  "body": "Cyber Security student at FAST-NUCES, working across AI engineering and AI security.",
+  "stats": [
+    {
+      "number": "3",
+      "suffix": "",
+      "label": "AI & security roles"
+    },
+    {
+      "number": "9",
+      "suffix": "+",
+      "label": "Projects built"
+    },
+    {
+      "number": "6",
+      "suffix": " mo",
+      "label": "Pentest training"
+    }
+  ],
+  "cvs": [
+    {
+      "label": "AI",
+      "file": "/assets/cv/faisal-ai.pdf"
+    },
+    {
+      "label": "Security",
+      "file": "/assets/cv/faisal-security.pdf"
+    },
+    {
+      "label": "Software",
+      "file": "/assets/cv/faisal-software.pdf"
+    }
+  ]
+}

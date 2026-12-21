@@ -1,0 +1,69 @@
+---
+import Icon from "./Icon.astro";
+import { person } from "../data/site";
+---
+
+<section id="contact" class="section relative" aria-labelledby="contact-title">
+  <div class="frame">
+    <div class="cta relative overflow-hidden rounded-[2rem] border border-line px-6 py-16 text-center md:px-16 md:py-24" data-reveal>
+      <div class="relative">
+        <p class="tag">Contact</p>
+        <h2 id="contact-title" class="h-display h-xl mx-auto mt-6 max-w-[14ch]">
+          Let's build <span class="text-accent">something</span> together.
+        </h2>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <a href={`mailto:${person.email}`} class="btn btn-accent">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            {person.email}
+          </a>
+          <button type="button" class="btn" data-copy={person.email}>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+
+        <ul class="mt-10 flex items-center justify-center gap-3">
+          <li>
+            <a href={person.github} rel="me" class="grid size-11 place-items-center rounded-full border border-line-strong text-muted transition-colors hover:border-accent hover:text-accent" aria-label="GitHub">
+              <Icon name="siGithub" class="size-5" />
+            </a>
+          </li>
+          <li>
+            <a href={person.linkedin} rel="me" class="grid size-11 place-items-center rounded-full border border-line-strong text-muted transition-colors hover:border-accent hover:text-accent" aria-label="LinkedIn">
+              <svg class="size-[1.1rem]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background:
+      radial-gradient(55% 70% at 15% 0%, rgb(139 92 246 / 0.22), transparent 70%),
+      radial-gradient(50% 70% at 90% 100%, rgb(243 138 108 / 0.2), transparent 70%),
+      var(--bg-raised);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+    const label = btn.querySelector("[data-copy-label]");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        if (label) label.textContent = "Copied";
+      } catch {
+        if (label) label.textContent = "Press Ctrl+C";
+      }
+      setTimeout(() => label && (label.textContent = "Copy"), 1800);
+    });
+  });
+</script>

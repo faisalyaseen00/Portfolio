@@ -1,0 +1,13 @@
+{
+  "title": "ModelCage",
+  "line": "Runs untrusted ML models in a sandbox and flags malicious loads.",
+  "category": "AI security · FYP",
+  "cats": [
+    "ai",
+    "security"
+  ],
+  "image": "/uploads/modelcage.jpg",
+  "link": "https://github.com/faisalyaseen00/ModelCage-Backend",
+  "private": false,
+  "order": 10
+}

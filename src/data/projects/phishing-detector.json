@@ -1,0 +1,12 @@
+{
+  "title": "Phishing Detector",
+  "line": "Finds live look-alike domains and scores how closely they copy.",
+  "category": "Security · ML",
+  "cats": [
+    "security"
+  ],
+  "image": "/uploads/phishing.jpg",
+  "link": "https://github.com/faisalyaseen00/Phishing-Domain-Detector",
+  "private": false,
+  "order": 40
+}

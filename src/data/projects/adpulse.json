@@ -1,0 +1,13 @@
+{
+  "title": "AdPulse",
+  "line": "Ask your ad data in plain English. Every number is checked.",
+  "category": "LLM analytics",
+  "cats": [
+    "ai",
+    "backend"
+  ],
+  "image": "/uploads/adpulse.jpg",
+  "link": "https://github.com/faisalyaseen00/AdPulse",
+  "private": false,
+  "order": 30
+}
